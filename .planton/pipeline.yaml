@@ -1,0 +1,21 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: python-incomplete-pipeline-service
+spec:
+  params:
+    # Missing: git-url, image-name
+    - name: git-revision
+      type: string
+      description: Git revision
+      default: main
+    - name: image-tag
+      type: string
+      description: Container image tag
+      default: latest
+  workspaces:
+    - name: source
+      description: Source code workspace
+    - name: package-credentials
+      description: Container registry credentials
+  tasks: []
